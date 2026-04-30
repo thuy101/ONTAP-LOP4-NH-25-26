@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ĐẤU TRƯỜNG TRÍ TUỆ - MAI THỊ THÚY</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Đăng nhập -->
+        <div id="login-screen" class="screen">
+            <div class="login-card">
+                <h1 class="login-title">ĐẤU TRƯỜNG TRÍ TUỆ</h1>
+                <div class="login-form">
+                    <input type="text" id="student-name" placeholder="NHẬP HỌ VÀ TÊN HỌC SINH...">
+                    <input type="text" id="student-class" placeholder="NHẬP LỚP CỦA EM (VD: 4/1)...">
+                    <button onclick="startApp()" class="btn-start-action">BẮT ĐẦU</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Màn hình Chính -->
+        <div id="home-screen" class="screen hidden">
+            <div class="top-bar-home">
+                <button class="btn-re-login-big" style="padding:10px; background:#607D8B; color:white; border:none; border-radius:10px;" onclick="logout()">← ĐĂNG NHẬP LẠI</button>
+                <button class="btn-gold-board-big" style="padding:10px; background:#FFC107; color:#333; border:none; border-radius:10px; font-weight:bold;" onclick="showGoldBoard()">🏆 BẢNG VÀNG</button>
+            </div>
+            <h2 style="color: var(--blue); margin-top:30px;">CHỌN MÔN HỌC ĐỂ ÔN TẬP</h2>
+            <div class="subject-row">
+                <button onclick="showExamList('Lịch sử và Địa lí')" class="btn-sub-item blue">🌎 LỊCH SỬ & ĐỊA LÍ</button>
+                <button onclick="showExamList('Khoa học')" class="btn-sub-item green">🧪 KHOA HỌC</button>
+                <button onclick="showExamList('Công nghệ')" class="btn-sub-item orange">⚙️ CÔNG NGHỆ</button>
+            </div>
+        </div>
+
+        <!-- Bảng Vàng -->
+        <div id="gold-board-screen" class="screen hidden">
+            <h1 class="login-title">🏆 BẢNG VÀNG THÀNH TÍCH</h1>
+            <div class="board-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ngày giờ</th>
+                            <th>Học sinh</th>
+                            <th>Lớp</th>
+                            <th>Môn</th>
+                            <th>Điểm</th>
+                            <th>Thời gian</th>
+                        </tr>
+                    </thead>
+                    <tbody id="gold-board-body"></tbody>
+                </table>
+            </div>
+            <button onclick="showHomeScreen()" class="btn-back-home-fix">ĐÓNG BẢNG VÀNG</button>
+        </div>
+
+        <!-- Chọn Đề -->
+        <div id="exam-list-screen" class="screen hidden">
+            <h2 id="selected-subject-display" style="color:var(--orange);"></h2>
+            <div id="exam-buttons" class="exam-grid-fix"></div>
+            <button onclick="showHomeScreen()" class="btn-back-home-fix">QUAY LẠI CHỌN MÔN</button>
+        </div>
+
+        <!-- Làm Bài -->
+        <div id="quiz-screen" class="screen hidden">
+            <div class="quiz-header">
+                <button onclick="backToMenu()" style="background:#E91E63; color:white; border:none; padding:8px 15px; border-radius:10px; font-weight:bold;">↩ QUAY LẠI</button>
+                <div style="font-weight:bold; color:var(--blue);">
+                    <span id="header-subject-name"></span> | <span id="timer">⏱ 00:00</span>
+                </div>
+            </div>
+            <div class="quiz-body">
+                <div class="quiz-left">
+                    <div id="question-nav" class="nav-container"></div>
+                    <button id="submit-btn" style="width:100%; height:50px; background:var(--red); color:white; border:none; border-radius:10px; font-weight:bold; box-shadow:0 4px 0 #b71c1c;" onclick="submitQuiz()">NỘP BÀI</button>
+                    
+                    <!-- PHẦN BỔ SUNG THÔNG TIN HỌC SINH-GIÁO VIÊN-TRƯỜNG -->
+                    <div style="margin-top: 15px; border-top: 1px solid #ddd; padding-top: 15px; text-align: left; font-size: 14px;">
+                        <div style="margin-bottom: 5px;">👤 HS: <span id="info-name" style="font-weight:bold; color:var(--blue);"></span></div>
+                        <div style="margin-bottom: 10px;">🏠 Lớp: <span id="info-class" style="font-weight:bold; color:var(--blue);"></span></div>
+                        <div style="background: #e0f2f1; padding: 10px; border-radius: 10px; font-size: 13px; line-height: 1.5;">
+                            <b>Giáo viên:</b> MAI THỊ THÚY<br>
+                            <b>Trường:</b> Tiểu học Tân Đồng
+                        </div>
+                    </div>
+
+                    <div id="result-box" class="hidden" style="margin-top:15px; text-align:center; padding:10px; background:#f9f9f9; border-radius:10px;">
+                        <h3>KẾT QUẢ</h3>
+                        <div id="final-score"></div>
+                    </div>
+                </div>
+                <div class="quiz-right">
+                    <div id="question-area-scroll" class="question-scroll-fix">
+                        <div id="question-area"></div>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; margin-top:20px;">
+                        <button id="prev-btn" onclick="prevQuestion()" style="background:var(--blue); color:white; border:none; padding:12px 20px; border-radius:10px;">◀ TRƯỚC</button>
+                        <button id="next-btn" onclick="nextQuestion()" style="background:var(--blue); color:white; border:none; padding:12px 20px; border-radius:10px;">TIẾP ▶</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="questions_lsdlCKII.js"></script>
+    <script src="questions_khCKII.js"></script>
+    <script src="questions_cnCKII.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
